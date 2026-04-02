@@ -11,6 +11,71 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting Started
+
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python package installer)
+
+### Installation
+
+1. **Clone the repository** (if not already cloned):
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create a virtual environment**:
+   ```bash
+   python -m venv venv
+   ```
+
+3. **Activate the virtual environment**:
+   - On **Windows**:
+     ```bash
+     venv\Scripts\activate
+     ```
+   - On **macOS/Linux**:
+     ```bash
+     source venv/bin/activate
+     ```
+
+4. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the development server**:
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The API will be available at `http://localhost:8000`
+
+2. **Access the API documentation**:
+   - Open `http://localhost:8000/docs` for interactive API documentation (Swagger UI)
+   - Or use `http://localhost:8000/redoc` for ReDoc documentation
+
+### Running Tests
+
+Run the test suite using pytest:
+```bash
+pytest test_main.py
+```
+
+To run tests with verbose output:
+```bash
+pytest test_main.py -v
+```
+
+## Available Endpoints
+
+- `GET /` - Redirects to API documentation
+- `GET /countries` - Returns a list of all countries
+- `GET /countries/{country}` - Returns cities in a specific country
+- `GET /countries/{country}/{city}/{month}` - Returns weather data for a city in a specific month
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
